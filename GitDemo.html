@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarat Weather App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .city-selector {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #333;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .city-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .temperature {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .condition {
+            font-size: 1.1em;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .details {
+            margin-top: 15px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .detail-item {
+            margin: 8px 0;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Gujarat Weather</h1>
+        
+        <div class="city-selector">
+            <select id="citySelect">
+                <option value="">Select a City</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Surat">Surat</option>
+                <option value="Vadodara">Vadodara</option>
+                <option value="Rajkot">Rajkot</option>
+                <option value="Gandhinagar">Gandhinagar</option>
+                <option value="Junagadh">Junagadh</option>
+                <option value="Bhavnagar">Bhavnagar</option>
+                <option value="Anand">Anand</option>
+            </select>
+        </div>
+
+        <div class="weather-grid" id="weatherContainer"></div>
+    </div>
+
+    <script>
+        const weatherData = {
+            "Ahmedabad": { temp: 38, condition: "Sunny", humidity: 45, wind: 12 },
+            "Surat": { temp: 36, condition: "Partly Cloudy", humidity: 60, wind: 15 },
+            "Vadodara": { temp: 35, condition: "Clear", humidity: 50, wind: 10 },
+            "Rajkot": { temp: 37, condition: "Sunny", humidity: 40, wind: 8 },
+            "Gandhinagar": { temp: 37, condition: "Clear", humidity: 48, wind: 11 },
+            "Junagadh": { temp: 32, condition: "Partly Cloudy", humidity: 65, wind: 14 },
+            "Bhavnagar": { temp: 34, condition: "Cloudy", humidity: 70, wind: 18 },
+            "Anand": { temp: 36, condition: "Sunny", humidity: 52, wind: 9 }
+        };
+
+        const citySelect = document.getElementById('citySelect');
+        const weatherContainer = document.getElementById('weatherContainer');
+
+        function displayWeather(city) {
+            if (!city) {
+                weatherContainer.innerHTML = '<p style="text-align:center; color:white; grid-column: 1/-1;">Please select a city</p>';
+                return;
+            }
+
+            const data = weatherData[city];
+            weatherContainer.innerHTML = `
+                <div class="weather-card">
+                    <div class="city-name">${city}</div>
+                    <div class="temperature">${data.temp}°C</div>
+                    <div class="condition">${data.condition}</div>
+                    <div class="details">
+                        <div class="detail-item"><span class="detail-label">Humidity:</span> ${data.humidity}%</div>
+                        <div class="detail-item"><span class="detail-label">Wind Speed:</span> ${data.wind} km/h</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayAllCities() {
+            weatherContainer.innerHTML = Object.keys(weatherData).map(city => {
+                const data = weatherData[city];
+                return `
+                    <div class="weather-card">
+                        <div class="city-name">${city}</div>
+                        <div class="temperature">${data.temp}°C</div>
+                        <div class="condition">${data.condition}</div>
+                        <div class="details">
+                            <div class="detail-item"><span class="detail-label">Humidity:</span> ${data.humidity}%</div>
+                            <div class="detail-item"><span class="detail-label">Wind Speed:</span> ${data.wind} km/h</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        citySelect.addEventListener('change', (e) => {
+            if (e.target.value) {
+                displayWeather(e.target.value);
+            } else {
+                displayAllCities();
+            }
+        });
+
+        // Display all cities on load
+        displayAllCities();
+    </script>
+</body>
+</html>
